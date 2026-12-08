@@ -1,24 +1,14 @@
-// AoC 2026 – Tag NN
-// Puzzle: https://adventofcode.com/2026/day/NN
 'use strict';
 const { readFileSync } = require('fs');
 const { join } = require('path');
 
-// ---------- Lösung ----------
-
 function part1(text) {
   const lines = text.split('\n');
-  // TODO: Teil 1 lösen
-  return undefined;
 }
 
 function part2(text) {
   const lines = text.split('\n');
-  // TODO: Teil 2 lösen
-  return undefined;
 }
-
-// ---------- Start (dieser Teil bleibt meist unverändert) ----------
 
 const onlyExample = process.argv.includes('--example');
 const files = onlyExample

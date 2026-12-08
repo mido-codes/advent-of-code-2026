@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Helfer für Advent of Code 2026 – legt Tage an und startet Lösungen.
 'use strict';
 const { copyFileSync, existsSync, readFileSync, mkdirSync, writeFileSync } = require('fs');
 const { join } = require('path');
@@ -25,7 +24,7 @@ function newDay(n) {
   writeFileSync(join(dir, 'input.txt'), '');
   console.log(`day${String(n).padStart(2, '0')} angelegt:
   1) Beispiel von adventofcode.com in day${String(n).padStart(2, '0')}/example.txt kopieren
-  2) deinen Puzzle-Input in day${String(n).padStart(2, '0')}/input.txt kopieren
+  2) Puzzle-Input in day${String(n).padStart(2, '0')}/input.txt kopieren
   3) in day${String(n).padStart(2, '0')}/day.js lösen`);
 }
 
