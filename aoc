@@ -1,61 +1,53 @@
-#!/usr/bin/env python3
-"""Helfer für Advent of Code 2026 - legt Tage an und startet Lösungen."""
+#!/usr/bin/env node
+// Helfer für Advent of Code 2026 – legt Tage an und startet Lösungen.
+'use strict';
+const { copyFileSync, existsSync, readFileSync, mkdirSync, writeFileSync } = require('fs');
+const { join } = require('path');
 
-import subprocess
-import sys
-from pathlib import Path
+const ROOT = __dirname;
+const TEMPLATE = join(ROOT, 'template', 'day.js');
 
-ROOT = Path(__file__).parent
-TEMPLATE = ROOT / "template"
+const dayDir = (n) => join(ROOT, `day${String(n).padStart(2, '0')}`);
 
+function newDay(n) {
+  const dir = dayDir(n);
+  if (existsSync(dir)) {
+    console.log(`day${String(n).padStart(2, '0')} existiert schon.`);
+    return;
+  }
+  mkdirSync(dir);
+  copyFileSync(TEMPLATE, join(dir, 'day.js'));
+  const code = readFileSync(join(dir, 'day.js'), 'utf8')
+    .replace('Tag NN', `Tag ${String(n).padStart(2, '0')}`)
+    .replace('/day/NN', `/day/${n}`);
+  writeFileSync(join(dir, 'day.js'), code);
+  writeFileSync(join(dir, 'example.txt'), '');
+  writeFileSync(join(dir, 'input.txt'), '');
+  console.log(`day${String(n).padStart(2, '0')} angelegt:
+  1) Beispiel von adventofcode.com in day${String(n).padStart(2, '0')}/example.txt kopieren
+  2) deinen Puzzle-Input in day${String(n).padStart(2, '0')}/input.txt kopieren
+  3) in day${String(n).padStart(2, '0')}/day.js lösen`);
+}
 
-def day_dir(n: int) -> Path:
-    return ROOT / f"day{n:02d}"
+function runDay(n, useExample) {
+  const dir = dayDir(n);
+  const script = join(dir, 'day.js');
+  if (!existsSync(script)) {
+    console.log(`day${String(n).padStart(2, '0')}/day.js gibt es nicht – erst './aoc new ${n}'.`);
+    process.exit(1);
+  }
+  if (useExample && !readFileSync(join(dir, 'example.txt'), 'utf8').trim()) {
+    console.log(`day${String(n).padStart(2, '0')}/example.txt ist leer.`);
+    process.exit(1);
+  }
+  const { spawnSync } = require('child_process');
+  spawnSync(process.execPath, [script, useExample ? '--example' : ''], { stdio: 'inherit' });
+}
 
-
-def new(n: int) -> None:
-    d = day_dir(n)
-    if d.exists():
-        print(f"day{n:02d} existiert schon.")
-        return
-    shutil_copy = TEMPLATE.joinpath("solution.py").read_text()
-    d.mkdir()
-    (d / "solution.py").write_text(shutil_copy.replace("Day NN", f"Day {n:02d}").replace("day/NN", f"day/{n}"))
-    (d / "example.txt").write_text("")
-    (d / "input.txt").write_text("")
-    print(f"day{n:02d} angelegt:")
-    print(f"  1) Beispiel von adventofcode.com in day{n:02d}/example.txt kopieren")
-    print(f"  2) deinen Puzzle-Input in day{n:02d}/input.txt kopieren")
-    print(f"  3) in day{n:02d}/solution.py lösen")
-
-
-def run(n: int, example: bool) -> None:
-    d = day_dir(n)
-    script = d / "solution.py"
-    if not script.exists():
-        print(f"day{n:02d}/solution.py gibt es nicht – erst './aoc new {n}'.")
-        sys.exit(1)
-    if example and not (d / "example.txt").read_text().strip():
-        print(f"day{n:02d}/example.txt ist leer.")
-        sys.exit(1)
-    cmd = [sys.executable, str(script)]
-    if example:
-        cmd.append("--example")
-    subprocess.run(cmd, check=False)
-
-
-def main() -> None:
-    if len(sys.argv) != 3 or sys.argv[1] not in {"new", "run", "test"}:
-        print("Benutzung: ./aoc new|run|test <Tag-Nummer>")
-        sys.exit(1)
-    n = int(sys.argv[2])
-    if sys.argv[1] == "new":
-        new(n)
-    elif sys.argv[1] == "run":
-        run(n, example=False)
-    elif sys.argv[1] == "test":
-        run(n, example=True)
-
-
-if __name__ == "__main__":
-    main()
+const [cmd, arg] = process.argv.slice(2);
+if (!arg || !['new', 'run', 'test'].includes(cmd)) {
+  console.log('Benutzung: ./aoc new|run|test <Tag-Nummer>');
+  process.exit(1);
+}
+if (cmd === 'new') newDay(Number(arg));
+else runDay(Number(arg), cmd === 'test');
