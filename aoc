@@ -20,33 +20,27 @@ function newDay(n) {
     .replace('Tag NN', `Tag ${String(n).padStart(2, '0')}`)
     .replace('/day/NN', `/day/${n}`);
   writeFileSync(join(dir, 'day.js'), code);
-  writeFileSync(join(dir, 'example.txt'), '');
   writeFileSync(join(dir, 'input.txt'), '');
   console.log(`day${String(n).padStart(2, '0')} angelegt:
-  1) Beispiel von adventofcode.com in day${String(n).padStart(2, '0')}/example.txt kopieren
-  2) Puzzle-Input in day${String(n).padStart(2, '0')}/input.txt kopieren
-  3) in day${String(n).padStart(2, '0')}/day.js lösen`);
+  1) Puzzle-Input von adventofcode.com in day${String(n).padStart(2, '0')}/input.txt kopieren
+  2) in day${String(n).padStart(2, '0')}/day.js lösen`);
 }
 
-function runDay(n, useExample) {
+function runDay(n) {
   const dir = dayDir(n);
   const script = join(dir, 'day.js');
   if (!existsSync(script)) {
     console.log(`day${String(n).padStart(2, '0')}/day.js gibt es nicht – erst './aoc new ${n}'.`);
     process.exit(1);
   }
-  if (useExample && !readFileSync(join(dir, 'example.txt'), 'utf8').trim()) {
-    console.log(`day${String(n).padStart(2, '0')}/example.txt ist leer.`);
-    process.exit(1);
-  }
   const { spawnSync } = require('child_process');
-  spawnSync(process.execPath, [script, useExample ? '--example' : ''], { stdio: 'inherit' });
+  spawnSync(process.execPath, [script], { stdio: 'inherit' });
 }
 
 const [cmd, arg] = process.argv.slice(2);
-if (!arg || !['new', 'run', 'test'].includes(cmd)) {
-  console.log('Benutzung: ./aoc new|run|test <Tag-Nummer>');
+if (!arg || !['new', 'run'].includes(cmd)) {
+  console.log('Benutzung: ./aoc new|run <Tag-Nummer>');
   process.exit(1);
 }
 if (cmd === 'new') newDay(Number(arg));
-else runDay(Number(arg), cmd === 'test');
+else runDay(Number(arg));

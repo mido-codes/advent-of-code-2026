@@ -4,9 +4,8 @@
 aoc2026/
 ├── template/day.js
 ├── day01/
-│   ├── example.txt
-│   ├── input.txt
-│   └── day.js
+│   ├── input.txt   <- dein Input von adventofcode.com
+│   └── day.js      <- deine Lösung
 └── aoc
 ```
 
@@ -14,19 +13,16 @@ aoc2026/
 
 ```bash
 ./aoc new 1        # erstellt day01/ mit Vorlage
-./aoc test 1       # läuft nur gegen example.txt
-./aoc run 1        # läuft gegen example.txt und input.txt
+./aoc run 1        # startet day01/day.js
 ```
 
 ## Workflow pro Tag
 
 1. `./aoc new N`
-2. Beispiel von adventofcode.com in `dayNN/example.txt` speichern,
-   echten Input in `dayNN/input.txt`
+2. Input von adventofcode.com (Button "Copy your puzzle input") in `dayNN/input.txt` einfügen
 3. `part1` und `part2` in `dayNN/day.js` ausfüllen
-4. `./aoc test N` gegen das Beispiel prüfen, dann `./aoc run N`
-5. Antworten auf adventofcode.com eintragen
-6. `git add -A && git commit -m "day N"`
+4. `./aoc run N` und die Antworten auf adventofcode.com eintragen
+5. `git add -A && git commit -m "day N"`
 
 ## Environment
 
