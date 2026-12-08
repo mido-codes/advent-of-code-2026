@@ -1,0 +1,10 @@
+{
+  "terminal.integrated.env.linux": {
+    "PATH": "/home/mido/.local/opt/node/bin:${env:PATH}"
+  },
+  "code-runner.executorMap": {
+    "javascript": "/home/mido/.local/opt/node/bin/node"
+  },
+  "code-runner.runInTerminal": true,
+  "code-runner.saveFileBeforeRun": true
+}
