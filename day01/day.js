@@ -4,10 +4,22 @@ const { join } = require('path');
 
 function part1(text) {
   const lines = text.split('\n');
+  const occurences = lines.map(str => +str).reduce((acc, e) =>
+     acc.set(e, (acc.get(e) || 0) + 1), new Map())
+  const top3 = [...occurences]
+    .sort((a, b) => a[1] - b[1]).reverse()
+    .slice(0,3)
+  console.log(top3[0][0] * top3[1][0] * top3[2][0])
 }
 
 function part2(text) {
   const lines = text.split('\n');
+  const occurences = lines.map(str => +str).reduce((acc, e) =>
+     acc.set(e, (acc.get(e) || 0) + 1), new Map())
+  const top3 = [...occurences]
+    .sort((a, b) => a[1] - b[1])
+    .slice(0,3)
+  console.log(top3[0][0] * top3[1][0] * top3[2][0])
 }
 
 const text = readFileSync(join(__dirname, 'input.txt'), 'utf8').trim();
